@@ -130,7 +130,7 @@ namespace Orionsoft.MarkdownToPdfLib
 
         public static implicit operator Dimension(Unit value)
         {
-            return FromPoints(value);
+            return FromPoints(value.Point);
         }
 
         /// <summary>

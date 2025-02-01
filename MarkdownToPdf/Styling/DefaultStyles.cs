@@ -234,11 +234,11 @@ namespace Orionsoft.MarkdownToPdfLib
             style.Margin.Bottom = ".75em";
 
             style = styleManager.Styles[MarkdownStyleNames.UnorderedListItem];
-            style.Bullet.Normal.Content = "\x2022";
-            style.Bullet.Unchecked.Font.Name = "Wingdings";
-            style.Bullet.Unchecked.Content = "\xA8";
-            style.Bullet.Checked.Font.Name = "Wingdings";
-            style.Bullet.Checked.Content = "\xFE";
+            style.Bullet.Normal.Content = "•";
+            style.Bullet.Unchecked.Font.Name = "Segoe UI Symbol";
+            style.Bullet.Unchecked.Content = "☐";
+            style.Bullet.Checked.Font.Name = "Segoe UI Symbol";
+            style.Bullet.Checked.Content = "☑";
             style.Bullet.Normal.Font.Bold = false;
             style.Bullet.Normal.Font.Italic = false;
             style.Bullet.Normal.Font.Superscript = false;

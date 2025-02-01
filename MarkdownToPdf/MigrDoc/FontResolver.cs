@@ -30,8 +30,12 @@ namespace Orionsoft.MarkdownToPdfLib
             var name = familyName.ToLower();
 
             var registeredFont = _fonts.FirstOrDefault(x => x.Name.ToLower() == name);
+            
+            if (registeredFont == null)
+            {
 
-            if (registeredFont == null) return PlatformFontResolver.ResolveTypeface(familyName, isBold, isItalic);
+                return PlatformFontResolver.ResolveTypeface(familyName, isBold, isItalic);
+            }
 
             if (isBold)
             {

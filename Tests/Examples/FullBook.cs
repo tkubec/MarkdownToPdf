@@ -14,7 +14,7 @@ namespace Tests.Examples
     {
         public static void Run()
         {
-            var markdown = File.ReadAllText("../../data/alice.md");
+            var markdown = File.ReadAllText("data/alice.md");
             var footer = "{.center}\r\n[](md:page)";
 
             var pdf = new MarkdownToPdf();
@@ -26,8 +26,8 @@ namespace Tests.Examples
              .DefalutDpi(200)
              .Title("Alice's Adventures in Wonderland")
              .Author("Lewis Carroll")
-             .DefaultFont("Garamond", 12)
-             .ImageDir("../../data/")
+             .DefaultFont("Arial", 12)
+             .ImageDir("data/")
              .PageMargins("2cm", "2cm", "2cm", "2.5cm")
              .Add(markdown)
              .AddFooter(footer)

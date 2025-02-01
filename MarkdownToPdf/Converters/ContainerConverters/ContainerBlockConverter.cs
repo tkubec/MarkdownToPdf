@@ -35,9 +35,9 @@ namespace Orionsoft.MarkdownToPdfLib.Converters
                 EvaluatedStyle.Font = EvaluatedStyle.Font.MergeWith(Parent.EvaluatedStyle.Font);
                 EvaluatedStyle.Background = EvaluatedStyle.Background.IsEmpty ? Parent.EvaluatedStyle.Background : EvaluatedStyle.Background;
 
-                FontSize = EvaluatedStyle.Font.Size.Eval(Parent.FontSize, Parent.Width);
+                FontSize = EvaluatedStyle.Font.Size.Eval(Parent.FontSize, Parent.Width).Point;
                 Width = Parent.Width - (EvaluatedStyle.Margin.Left + EvaluatedStyle.Margin.Right + EvaluatedStyle.Padding.Left + EvaluatedStyle.Padding.Right)
-                    .Eval(FontSize, Parent.Width);
+                    .Eval(FontSize, Parent.Width).Point;
             }
         }
 

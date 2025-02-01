@@ -12,7 +12,7 @@ namespace Tests.Examples
     {
         public static void Run()
         {
-            var markdown = File.ReadAllText("../../data/toc.md");
+            var markdown = File.ReadAllText("data/toc.md");
 
             var pdf = new MarkdownToPdf();
 

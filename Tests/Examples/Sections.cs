@@ -14,7 +14,7 @@ namespace Tests.Examples
     {
         public static void Run()
         {
-            var markdown = File.ReadAllText("../../data/sections.md");
+            var markdown = File.ReadAllText("data/sections.md");
             var pdf = new MarkdownToPdf();
             pdf.WarningIssued += (o, e) => { Console.WriteLine($"{e.Category}: {e.Message}"); };
 

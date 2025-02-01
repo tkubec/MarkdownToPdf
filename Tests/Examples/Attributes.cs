@@ -13,7 +13,7 @@ namespace Tests.Examples
     {
         public static void Run()
         {
-            var markdown = File.ReadAllText("../../data/attributes.md");
+            var markdown = File.ReadAllText("data/attributes.md");
 
             var pdf = new MarkdownToPdf();
             pdf.WarningIssued += (o, e) => { Console.WriteLine($"{e.Category}: {e.Message}"); };
