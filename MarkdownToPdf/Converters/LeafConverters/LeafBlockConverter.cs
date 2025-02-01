@@ -50,8 +50,8 @@ namespace Orionsoft.MarkdownToPdfLib.Converters
                 }
             }
 
-            FontSize = EvaluatedStyle.Font.Size.Eval(Parent.FontSize, Parent.Width);
-            Width = Parent.Width - (EvaluatedStyle.Margin.Left + EvaluatedStyle.Margin.Right + EvaluatedStyle.Padding.Left + EvaluatedStyle.Padding.Right).Eval(FontSize, Parent.Width);
+            FontSize = EvaluatedStyle.Font.Size.Eval(Parent.FontSize, Parent.Width).Point;
+            Width = Parent.Width - (EvaluatedStyle.Margin.Left + EvaluatedStyle.Margin.Right + EvaluatedStyle.Padding.Left + EvaluatedStyle.Padding.Right).Eval(FontSize, Parent.Width).Point;
         }
 
         protected override void AdjustInheritedHorizontalMargins()

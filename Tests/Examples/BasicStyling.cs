@@ -17,7 +17,7 @@ namespace Tests.Examples
     {
         public static void Run()
         {
-            var markdown = File.ReadAllText("../../data/alice1.md");
+            var markdown = File.ReadAllText("data/alice1.md");
             var footer = "{align=center}\r\n\\- [](md:page) - ";
 
             var pdf = new MarkdownToPdf();
@@ -29,7 +29,7 @@ namespace Tests.Examples
              .PaperSize(PaperSize.B5)
              .Title("Alice's Adventures in Wonderland, Chapter I")
              .Author("Lewis Carroll")
-             .DefaultFont("Garamond", 12)
+             .DefaultFont("Arial", 12)
              .Add(markdown)
              .AddFooter(footer)
              .Save("alice.pdf");

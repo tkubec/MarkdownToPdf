@@ -24,7 +24,7 @@ pdf
 Headers and footers can be added by `AddHeader()` and `AdFooter()` and their variants - see the [MarkDownToPdfClass](xref:Orionsoft.MarkdownToPdfLib.MarkdownToPdf) documentation. Like in this example:
 
 ```csharp
-var markdown = File.ReadAllText("../../data/alice1.md");
+var markdown = File.ReadAllText("data/alice1.md");
 var footer = "{align=center}\r\n\\- [](md:page) - ";
 
 var pdf = new MarkdownToPdf();

@@ -14,7 +14,7 @@ namespace Tests.Examples
     {
         public static void Run()
         {
-            var markdown = File.ReadAllText("../../data/features.md");
+            var markdown = File.ReadAllText("data/features.md");
             var footer = "{align=center}\r\nPage [](md:page)";
             var pdf = new MarkdownToPdf();
             pdf.PluginManager.Add(new DemoHighlighter.Highlighter());
@@ -31,7 +31,7 @@ namespace Tests.Examples
 
             pdf
              .PaperSize(PaperSize.A4)
-             .FontDir("../../data/fonts")
+             .FontDir("data/fonts")
              .RegisterLocalFont("Roboto", regular: "Roboto-Light.ttf", bold: "Roboto-Bold.ttf", italic: "Roboto-Italic.ttf")
              .DefaultFont("Roboto", 11)
              .Add(markdown)

@@ -19,7 +19,7 @@ namespace Tests.Examples
     {
         public static void Run()
         {
-            var markdown = File.ReadAllText("../../data/events.md");
+            var markdown = File.ReadAllText("data/events.md");
 
             var pdf = new MarkdownToPdf();
 

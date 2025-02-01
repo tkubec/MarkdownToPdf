@@ -19,7 +19,7 @@ namespace Orionsoft.MarkdownToPdfLib.Converters
             RawText = rawText;
             OutputContainer = output;
             ElementDescriptor = new SingleElementDescriptor { Attributes = Attributes, Type = ElementType.Root };
-            Width = Owner.RealPageWidth;
+            Width = Owner.RealPageWidth.Point;
             Split(rawText);
         }
 
@@ -32,8 +32,8 @@ namespace Orionsoft.MarkdownToPdfLib.Converters
         protected override void PrepareStyling()
         {
             base.PrepareStyling();
-            Width = Owner.RealPageWidth;
-            FontSize = EvaluatedStyle.Font.Size.Eval(12, Owner.RealPageWidth);
+            Width = Owner.RealPageWidth.Point;
+            FontSize = EvaluatedStyle.Font.Size.Eval(12, Owner.RealPageWidth.Point).Point;
         }
     }
 }

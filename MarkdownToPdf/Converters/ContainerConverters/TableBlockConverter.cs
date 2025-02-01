@@ -41,7 +41,7 @@ namespace Orionsoft.MarkdownToPdfLib.Converters
 
             if (!EvaluatedStyle.Table.Width.IsEmpty)
             {
-                Width = EvaluatedStyle.Table.Width.Eval(FontSize, Parent.Width);
+                Width = EvaluatedStyle.Table.Width.Eval(FontSize, Parent.Width).Point;
                 tableWidthSet = true;
             }
             if (Attributes.ContainsKey("align"))
@@ -60,7 +60,7 @@ namespace Orionsoft.MarkdownToPdfLib.Converters
                 try
                 {
                     var w = Dimension.Parse(Attributes.Attributes["width"]);
-                    Width = w.Eval(FontSize, Parent.Width);
+                    Width = w.Eval(FontSize, Parent.Width).Point;
                     tableWidthSet = true;
                 }
                 catch (ArgumentException e)
@@ -164,7 +164,7 @@ namespace Orionsoft.MarkdownToPdfLib.Converters
         private void PrepareColumns()
         {
             var colWidths = GetColumnWidths();
-            var totalColumnsWidth = colWidths.Sum(x => x.Eval(FontSize, Width));
+            var totalColumnsWidth = colWidths.Sum(x => x.Eval(FontSize, Width).Point);
             var scale = totalColumnsWidth > Width || tableWidthSet ? Width / totalColumnsWidth : 1.0;
 
             for (var i = 0; i < colWidths.Count; i++)

@@ -187,7 +187,7 @@ namespace Orionsoft.MarkdownToPdfLib.Converters
                 }
                 else
                 {
-                    horizontalMarginsPending.Add((EvaluatedStyle.Margin[side].Eval(FontSize, Width), Parent.EvaluatedStyle.Background));
+                    horizontalMarginsPending.Add((EvaluatedStyle.Margin[side].Eval(FontSize, Width).Point, Parent.EvaluatedStyle.Background));
                     EvaluatedStyle.Margin[side] = 0;
                 }
             }
@@ -201,24 +201,24 @@ namespace Orionsoft.MarkdownToPdfLib.Converters
 
             if (!EvaluatedStyle.Margin[side].IsEmptyOrZero(FontSize, Width))
             {
-                horizontalMarginsPending.Add((EvaluatedStyle.Margin[side].Eval(FontSize, Width), Parent.EvaluatedStyle.Background));
+                horizontalMarginsPending.Add((EvaluatedStyle.Margin[side].Eval(FontSize, Width).Point, Parent.EvaluatedStyle.Background));
             }
 
             while (!(parent is IStandaloneContainerConverter) && IsMarginalBlock(parent.Block, side))
             {
                 if (!parent.EvaluatedStyle.Padding[side].IsEmptyOrZero(FontSize, Width))
-                    horizontalMarginsPending.Add((parent.EvaluatedStyle.Padding[side].Eval(FontSize, Width), parent.EvaluatedStyle.Background));
+                    horizontalMarginsPending.Add((parent.EvaluatedStyle.Padding[side].Eval(FontSize, Width).Point, parent.EvaluatedStyle.Background));
 
                 if (!parent.EvaluatedStyle.Margin[side].IsEmptyOrZero(FontSize, Width))
-                    horizontalMarginsPending.Add((parent.EvaluatedStyle.Margin[side].Eval(FontSize, Width), parent.Parent.EvaluatedStyle.Background));
+                    horizontalMarginsPending.Add((parent.EvaluatedStyle.Margin[side].Eval(FontSize, Width).Point, parent.Parent.EvaluatedStyle.Background));
 
                 parent = parent.Parent;
             }
 
             if (!(parent is IStandaloneContainerConverter))
             {
-                horizontalMarginsPending.Add((parent.EvaluatedStyle.Padding[side].Eval(FontSize, Width), parent.EvaluatedStyle.Background));
-                horizontalMarginsPending.Add((parent.EvaluatedStyle.Margin[side].Eval(FontSize, Width), parent.Parent.EvaluatedStyle.Background));
+                horizontalMarginsPending.Add((parent.EvaluatedStyle.Padding[side].Eval(FontSize, Width).Point, parent.EvaluatedStyle.Background));
+                horizontalMarginsPending.Add((parent.EvaluatedStyle.Margin[side].Eval(FontSize, Width).Point, parent.Parent.EvaluatedStyle.Background));
             }
             return horizontalMarginsPending;
         }

@@ -409,10 +409,10 @@ namespace Orionsoft.MarkdownToPdfLib
         public IMarkdownToPdf PageMargins(Dimension left, Dimension right, Dimension top, Dimension bottom)
         {
             PageSetup target = GetCurrentPageSetup();
-            target.LeftMargin = left.Eval(defaultStyles.fontSize, RealPageWidth);
-            target.RightMargin = right.Eval(defaultStyles.fontSize, RealPageWidth);
-            target.TopMargin = top.Eval(defaultStyles.fontSize, RealPageWidth);
-            target.BottomMargin = bottom.Eval(defaultStyles.fontSize, RealPageWidth);
+            target.LeftMargin = left.Eval(defaultStyles.fontSize, RealPageWidth.Point);
+            target.RightMargin = right.Eval(defaultStyles.fontSize, RealPageWidth.Point);
+            target.TopMargin = top.Eval(defaultStyles.fontSize, RealPageWidth.Point);
+            target.BottomMargin = bottom.Eval(defaultStyles.fontSize, RealPageWidth.Point);
             return this;
         }
 
@@ -422,7 +422,7 @@ namespace Orionsoft.MarkdownToPdfLib
         public IMarkdownToPdf HeaderDistance(Dimension distance)
         {
             PageSetup target = GetCurrentPageSetup();
-            target.HeaderDistance = distance.Eval(defaultStyles.fontSize, RealPageWidth);
+            target.HeaderDistance = distance.Eval(defaultStyles.fontSize, RealPageWidth.Point);
             return this;
         }
 
@@ -432,7 +432,7 @@ namespace Orionsoft.MarkdownToPdfLib
         public IMarkdownToPdf FooterDistance(Dimension distance)
         {
             PageSetup target = GetCurrentPageSetup();
-            target.FooterDistance = distance.Eval(defaultStyles.fontSize, RealPageWidth);
+            target.FooterDistance = distance.Eval(defaultStyles.fontSize, RealPageWidth.Point);
             return this;
         }
 
@@ -514,7 +514,7 @@ namespace Orionsoft.MarkdownToPdfLib
 
         private PdfDocumentRenderer Render()
         {
-            PdfDocumentRenderer pdfRenderer = new PdfDocumentRenderer(true)
+            PdfDocumentRenderer pdfRenderer = new()
             {
                 Document = MigraDocument
             };

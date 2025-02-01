@@ -16,15 +16,15 @@ namespace Tests.Examples
     {
         public static void Run()
         {
-            var markdown = File.ReadAllText("../../data/advanced.md");
+            var markdown = File.ReadAllText("data/advanced.md");
 
             var pdf = new MarkdownToPdf();
 
             // definition of asterism ruler - centered decorative symbol
             var asterismStyle = pdf.StyleManager.AddStyle("asterismRuler", MarkdownStyleNames.Break);
             asterismStyle.Paragraph.Alignment = ParagraphAlignment.Center;
-            asterismStyle.Bullet.Normal.Content = "\xF9";
-            asterismStyle.Bullet.Normal.Font.Name = "Wingdings 2";
+            asterismStyle.Bullet.Normal.Content = "⁂";
+            asterismStyle.Bullet.Normal.Font.Name = "Segoe UI Symbol";
             asterismStyle.Bullet.Normal.Font.Size = "2em";
             asterismStyle.Margin.Top = 12;
             asterismStyle.Margin.Bottom = 12;

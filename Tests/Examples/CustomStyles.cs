@@ -16,7 +16,7 @@ namespace Tests.Examples
     {
         public static void Run()
         {
-            var markdown = File.ReadAllText("../../data/customStyles.md");
+            var markdown = File.ReadAllText("data/customStyles.md");
             var pdf = new MarkdownToPdf();
 
             // style with modifyied bullet is bound to nested list item (list item with an ancestor - other list litem)
@@ -31,7 +31,7 @@ namespace Tests.Examples
             pdf.StyleManager.ForElement(ElementType.Paragraph, "blue").Bind(style);
 
             pdf
-             .DefaultFont("Calibri", 11)
+             .DefaultFont("Times New Roman", 11)
              .Add(markdown)
              .Save("customStyles.pdf");
         }
